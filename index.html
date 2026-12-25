@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Musa Foods – Morgah, Rawalpindi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary:   #c0392b;
+      --primary-dark: #96281b;
+      --accent:    #f39c12;
+      --dark:      #1a1a1a;
+      --darker:    #111;
+      --light:     #f9f5f0;
+      --white:     #ffffff;
+      --gray:      #666;
+      --card-bg:   #fff;
+      --shadow:    0 8px 32px rgba(0,0,0,0.12);
+      --radius:    16px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,26,26,0.97);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--primary);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--dark) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span {
+      width: 26px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 50%, #1a1a1a 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 100px 5% 60px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.18;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(192,57,43,0.15) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(243,156,18,0.15);
+      border: 1px solid rgba(243,156,18,0.4);
+      color: var(--accent);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: #ccc;
+      margin-bottom: 30px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 2.5rem;
+      margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2rem; font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-label { font-size: 0.75rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(192,57,43,0.4);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(192,57,43,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      color: #aaa;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .hero-scroll i { font-size: 1.2rem; animation: bounce 2s infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 90px 5%; }
+    .section-tag {
+      display: inline-block;
+      background: rgba(192,57,43,0.1);
+      color: var(--primary);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .section-title span { color: var(--primary); }
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 550px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 50px; }
+
+    /* ===== INFO STRIP ===== */
+    .info-strip {
+      background: var(--dark);
+      padding: 20px 5%;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .info-item {
+      display: flex; align-items: center; gap: 10px;
+      color: #ccc; font-size: 0.88rem;
+    }
+    .info-item i { color: var(--accent); font-size: 1rem; }
+    .info-item strong { color: var(--white); }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 420px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+    }
+    .about-badge-floating {
+      position: absolute; bottom: 20px; right: 20px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .about-badge-floating .big { font-size: 1.8rem; font-weight: 800; display: block; }
+    .about-badge-floating .small { font-size: 0.75rem; opacity: 0.9; }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .about-feature {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--light);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .about-feature i { color: var(--primary); font-size: 1rem; }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--light); }
+    .menu-tabs {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .tab-btn {
+      padding: 9px 22px;
+      border-radius: 25px;
+      border: 2px solid #ddd;
+      background: var(--white);
+      color: var(--gray);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .menu-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    }
+    .menu-card-img {
+      width: 100%; height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+    .menu-card-body { padding: 18px 20px 22px; flex: 1; display: flex; flex-direction: column; }
+    .menu-card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .menu-card-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .menu-card-desc {
+      font-size: 0.83rem;
+      color: var(--gray);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .menu-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .menu-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .menu-price small { font-size: 0.72rem; font-weight: 500; color: var(--gray); }
+    .add-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .add-btn:hover { background: var(--primary-dark); transform: scale(1.1); }
+
+    /* hidden menu items */
+    .menu-card[data-cat] { display: flex; }
+    .menu-card.hidden { display: none; }
+
+    /* ===== REVIEWS ===== */
+    #reviews { background: var(--white); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 24px;
+      border-left: 4px solid var(--primary);
+      transition: transform 0.3s;
+    }
+    .review-card:hover { transform: translateY(-4px); }
+    .review-stars { color: var(--accent); font-size: 0.95rem; margin-bottom: 12px; }
+    .review-text {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .reviewer {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem;
+    }
+    .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+    .reviewer-date { font-size: 0.75rem; color: var(--gray); }
+    .rating-summary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius);
+      padding: 40px;
+      color: var(--white);
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px;
+    }
+    .rating-big { font-size: 5rem; font-weight: 800; line-height: 1; }
+    .rating-stars-big { font-size: 1.5rem; color: var(--accent); letter-spacing: 4px; }
+    .rating-count { opacity: 0.85; font-size: 0.9rem; }
+    .reviews-wrapper {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: var(--dark);
+      color: var(--white);
+    }
+    #contact .section-title { color: var(--white); }
+    #contact .section-sub { color: #aaa; }
+    #contact .section-tag { background: rgba(243,156,18,0.15); color: var(--accent); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .contact-cards { display: flex; flex-direction: column; gap: 18px; margin-top: 30px; }
+    .contact-card {
+      display: flex; align-items: flex-start; gap: 18px;
+      background: rgba(255,255,255,0.05);
+      padding: 20px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .contact-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--white);
+      flex-shrink: 0;
+    }
+    .contact-card h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa; margin-bottom: 4px; }
+    .contact-card p { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+    .contact-card a { color: var(--accent); text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 380px;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    .map-embed iframe { width: 100%; height: 100%; border: none; display: block; filter: grayscale(0.3) contrast(1.1); }
+    .social-links { display: flex; gap: 12px; margin-top: 24px; }
+    .social-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.25s;
+    }
+    .social-btn:hover { background: var(--primary); border-color: var(--primary); transform: translateY(-2px); }
+    .social-btn .fab { font-size: 1rem; }
+
+    /* ===== HOURS BADGE ===== */
+    .open-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(39,174,96,0.15);
+      border: 1px solid rgba(39,174,96,0.4);
+      color: #2ecc71;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #2ecc71; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--darker);
+      color: #888;
+      text-align: center;
+      padding: 30px 5%;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    footer .footer-logo span { color: var(--accent); }
+    footer p { font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ===== BACK TO TOP ===== */
+    #backTop {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--primary); color: var(--white);
+      border: none; cursor: pointer;
+      font-size: 1rem;
+      display: none;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(192,57,43,0.4);
+      transition: all 0.3s;
+    }
+    #backTop:hover { background: var(--primary-dark); transform: translateY(-3px); }
+    #backTop.show { display: flex; }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width: 900px) {
+      .about-grid, .contact-grid, .reviews-wrapper { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: var(--darker); padding: 20px 5%; gap: 1rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .rating-summary { padding: 28px; }
+    }
+    @media(max-width: 500px) {
+      .hero-stats { gap: 1.5rem; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-logo">Musa <span>Foods</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0515488888" class="nav-cta"><i class="fas fa-phone"></i> Call Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-fire"></i> Rawalpindi's Favourite Since Day One</div>
+    <h1>Musa <span>Foods</span></h1>
+    <p class="hero-tagline">Authentic Desi Flavours · BBQ · Karahi · Pulao · Handi</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">4.2★</span><span class="stat-label">Rating</span></div>
+      <div class="stat"><span class="stat-num">331+</span><span class="stat-label">Reviews</span></div>
+      <div class="stat"><span class="stat-num">12.5h</span><span class="stat-label">Open Daily</span></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">Specialities</span></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary"><i class="fas fa-utensils"></i> View Menu</a>
+      <a href="tel:0515488888" class="btn btn-outline"><i class="fas fa-phone"></i> (051) 5488888</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ===== INFO STRIP ===== -->
+<div class="info-strip">
+  <div class="info-item"><i class="fas fa-clock"></i><span><strong>12:00 PM – 12:30 AM</strong> Daily</span></div>
+  <div class="info-item"><i class="fas fa-map-marker-alt"></i><span>Rasheeda Mall, Opp. Elliott School, Morgah</span></div>
+  <div class="info-item"><i class="fas fa-phone"></i><span><strong>(051) 5488888</strong></span></div>
+  <div class="info-item"><i class="fas fa-money-bill-wave"></i><span><strong>Cash Only</strong> · PKR 1,000–4,000</span></div>
+  <div class="info-item"><i class="fas fa-motorcycle"></i><span>Dine-in · Takeout · Delivery</span></div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80" alt="Musa Foods Restaurant" loading="lazy"/>
+      <div class="about-badge-floating">
+        <span class="big">4.2</span>
+        <span class="small">★ Google Rating</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-header">
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-title">Where Every Bite Tells a <span>Story</span></h2>
+        <p class="section-sub">
+          Nestled in Rasheeda Mall, opposite Elliott School in the heart of Morgah, Rawalpindi,
+          Musa Foods is your go-to destination for authentic desi cuisine — from sizzling BBQ platters
+          to slow-cooked karahis and aromatic pulao.
+        </p>
+      </div>
+      <p style="color:var(--gray);line-height:1.8;font-size:0.93rem;margin-bottom:24px;">
+        With over <strong>331 happy customers</strong> and a 4.2-star rating, we take pride in serving
+        rich, flavour-packed dishes crafted with traditional recipes and fresh ingredients.
+        Whether you're dropping by for a quick takeaway or a full dine-in experience,
+        Musa Foods promises a meal you won't forget.
+      </p>
+      <div class="about-features">
+        <div class="about-feature"><i class="fas fa-check-circle"></i> Authentic Desi Karahi</div>
+        <div class="about-feature"><i class="fas fa-check-circle"></i> Sizzling BBQ Platters</div>
+        <div class="about-feature"><i class="fas fa-check-circle"></i> Aromatic Pulao & Handi</div>
+        <div class="about-feature"><i class="fas fa-check-circle"></i> Dine-in & Delivery</div>
+        <div class="about-feature"><i class="fas fa-check-circle"></i> Open Till 12:30 AM</div>
+        <div class="about-feature"><i class="fas fa-check-circle"></i> Family Friendly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="section-header">
+    <div class="section-tag">Our Menu</div>
+    <h2 class="section-title">Handcrafted with <span>Passion</span></h2>
+    <p class="section-sub">Fresh ingredients, traditional recipes, unforgettable flavours.</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" data-filter="all">All Items</button>
+    <button class="tab-btn" data-filter="rice">Rice & Pulao</button>
+    <button class="tab-btn" data-filter="bbq">BBQ</button>
+    <button class="tab-btn" data-filter="karahi">Karahi & Handi</button>
+    <button class="tab-btn" data-filter="kebab">Kebabs</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-card" data-cat="rice">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80" alt="Chicken Pulao"/>
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Rice & Pulao</div>
+        <div class="menu-card-name">Chicken Pulao</div>
+        <div class="menu-card-desc">Fragrant, slow-cooked pulao with tender chicken and aromatic whole spices. A classic done right.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">PKR 570 <small>/ serving</small></div>
+          <button class="add-btn" title="Order Now"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="bbq">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80" alt="BBQ Platter"/>
+      <div class="menu-card-body">
+        <div class="menu-card-tag">BBQ</div>
+        <div class="menu-card-name">BBQ Platter</div>
+        <div class="menu-card-desc">A generous spread of smoky, charcoal-grilled BBQ pieces — the crown jewel of Musa Foods.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">PKR 600 <small>/ platter</small></div>
+          <button class="add-btn" title="Order Now"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="karahi">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?w=600&q=80" alt="Chicken Karahi"/>
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Karahi</div>
+        <div class="menu-card-name">Chicken Karahi</div>
+        <div class="menu-card-desc">Cooked in a traditional iron wok with tomatoes, green chilies, and bold spices. Rich and fiery.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">PKR 1,200 <small>/ karahi</small></div>
+          <button class="add-btn" title="Order Now"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="kebab">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" alt="Reshmi Seekh Kabab"/>
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Kebabs</div>
+        <div class="menu-card-name">Chicken Reshmi Seekh Kabab</div>
+        <div class="menu-card-desc">Silky, melt-in-your-mouth seekh kababs with a creamy marinade, grilled to smoky perfection.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">PKR 1,200 <small>/ order</small></div>
+          <button class="add-btn" title="Order Now"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="karahi">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=600&q=80" alt="Chicken Handi"/>
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Handi</div>
+        <div class="menu-card-name">Chicken Handi</div>
+        <div class="menu-card-desc">Creamy, slow-cooked boneless chicken handi — the most praised dish by our loyal customers.</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">PKR 2,200 <small>/ handi</small></div>
+          <button class="add-btn" title="Order Now"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="bbq">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Chicken Tikka"/>
+      <div class="menu-card-body">
+        <div class="menu-card-tag">BBQ</div>
+        <div class="menu-card-name">Chicken Tikka</div>
+        <div class="menu-card-desc">Juicy bone-in chicken marinated in spiced yoghurt and cooked over live coals. A crowd favourite!</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">On Request <small>/ seasonal</small></div>
+          <button class="add-btn" title="Order Now"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="section-header">
+    <div class="section-tag">Customer Reviews</div>
+    <h2 class="section-title">What Our Guests <span>Say</span></h2>
+    <p class="section-sub">Real reviews from real customers. Rated 4.2★ on Google with 331+ reviews.</p>
+  </div>
+
+  <div class="reviews-wrapper">
+    <div class="rating-summary">
+      <div class="rating-big">4.2</div>
+      <div class="rating-stars-big">★★★★☆</div>
+      <div class="rating-count">Based on 331+ Google Reviews</div>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The chicken tikka here is absolutely brilliant — smoky, juicy and full of flavour. The handi is creamy and rich. Definitely coming back!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <div class="reviewer-name">Ahmad R.</div>
+            <div class="reviewer-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best boneless handi in Morgah, hands down! The BBQ platter is a steal at PKR 600. Great value for money and very generous portions."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div>
+            <div class="reviewer-name">Sara K.</div>
+            <div class="reviewer-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Love the pulao and seekh kababs. They're open late which is super convenient. The karahi was a bit sour once but overall still great food!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">U</div>
+          <div>
+            <div class="reviewer-name">Usman T.</div>
+            <div class="reviewer-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title">Visit or <span>Call Us</span></h2>
+    <p class="section-sub">We're open daily from 12:00 PM to 12:30 AM. Walk in, call ahead, or order delivery!</p>
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-cards">
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Location</h4>
+            <p>Rasheeda Mall, Opp. Elliott School<br>Morgah, Rawalpindi</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:0515488888">(051) 5488888</a></p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>Daily: 12:00 PM – 12:30 AM <span class="open-badge"><span class="dot"></span>Open Now</span></p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-money-bill-wave"></i></div>
+          <div>
+            <h4>Payment & Services</h4>
+            <p>Cash Only · Dine-in · Takeout · Delivery</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/musafoods" target="_blank" class="social-btn">
+          <i class="fab fa-facebook"></i> Facebook Page
+        </a>
+        <a href="https://maps.google.com/?q=Musa+Foods+Morgah+Rawalpindi" target="_blank" class="social-btn">
+          <i class="fab fa-google"></i> Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3321.8!2d73.0!3d33.63!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMusa+Foods+Morgah+Rawalpindi!5e0!3m2!1sen!2spk!4v1"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Musa Foods Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Musa <span>Foods</span></div>
+  <p>© 2025 Musa Foods · Rasheeda Mall, Morgah, Rawalpindi · <a href="tel:0515488888">(051) 5488888</a></p>
+  <p style="margin-top:6px;">Made with ❤️ in Rawalpindi</p>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="backTop" title="Back to Top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Menu filter tabs
+  const tabs   = document.querySelectorAll('.tab-btn');
+  const cards  = document.querySelectorAll('.menu-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Add button feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.innerHTML = '<i class="fas fa-check"></i>';
+      this.style.background = '#27ae60';
+      setTimeout(() => {
+        this.innerHTML = '<i class="fas fa-plus"></i>';
+        this.style.background = '';
+      }, 1200);
+    });
+  });
+
+  // Back to top
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('show', window.scrollY > 400);
+  });
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background =
+      window.scrollY > 60 ? 'rgba(17,17,17,0.99)' : 'rgba(26,26,26,0.97)';
+  });
+</script>
+</body>
+</html>
